@@ -433,6 +433,20 @@ export interface EconomyState {
 
 export type NPCTier = 1 | 2 | 3;
 
+export type DialogueDisposition =
+  | 'friendly'
+  | 'neutral'
+  | 'hostile'
+  | 'afraid'
+  | 'respectful'
+  | 'suspicious';
+
+export interface NPCScheduleEntry {
+  time_phase: TimePhase;
+  location: string;
+  activity: string;
+}
+
 export interface NPCProfile {
   id: string;
   name: string;
@@ -447,11 +461,33 @@ export interface NPCProfile {
   fears?: string;
   goals?: string;
   mood?: string;
-  dialogue_disposition: 'friendly' | 'neutral' | 'hostile' | 'afraid' | 'respectful' | 'suspicious';
+  mood_cause?: string;
+  dialogue_disposition: DialogueDisposition;
+  schedule?: NPCScheduleEntry[];
+  companion_candidate?: boolean;
+  memory_ids?: string[];
+}
+
+export interface NPCGenerationTemplate {
+  id: string;
+  role: string;
+  species_pool: string[];
+  personality_traits: string[];
+  disposition_default: DialogueDisposition;
+}
+
+export interface NPCTierPromotion {
+  npc_id: string;
+  from: NPCTier;
+  to: NPCTier;
+  reason: string;
+  turn: number;
 }
 
 export interface NPCState {
   registry: Record<string, NPCProfile>;
+  generation_templates: NPCGenerationTemplate[];
+  promotion_log: NPCTierPromotion[];
 }
 
 // --- Roleplay Module State ---

@@ -114,6 +114,37 @@ export function create_initial_state(): GameState {
     },
     npcs: {
       registry: {},
+      generation_templates: [
+        {
+          id: 'clone_trooper',
+          role: 'Clone Trooper',
+          species_pool: ['Human (Clone)'],
+          personality_traits: ['disciplined', 'loyal', 'trained'],
+          disposition_default: 'respectful',
+        },
+        {
+          id: 'civilian',
+          role: 'Civilian',
+          species_pool: ['Human', 'Twilek', 'Rodian', 'Togruta', 'Zabrak'],
+          personality_traits: ['cautious', 'curious', 'weary'],
+          disposition_default: 'neutral',
+        },
+        {
+          id: 'separatist_officer',
+          role: 'Separatist Officer',
+          species_pool: ['Neimoidian', 'Human', 'Geonosian', 'Skakoan'],
+          personality_traits: ['cunning', 'arrogant', 'fearful'],
+          disposition_default: 'hostile',
+        },
+        {
+          id: 'jedi',
+          role: 'Jedi',
+          species_pool: ['Human', 'Togruta', 'Twilek', 'Zabrak', 'Mirialan', 'Nautolan', 'KelDor', 'Cerean'],
+          personality_traits: ['calm', 'wise', 'compassionate'],
+          disposition_default: 'friendly',
+        },
+      ],
+      promotion_log: [],
     },
     roleplay: {
       dialog_mode_active: false,
